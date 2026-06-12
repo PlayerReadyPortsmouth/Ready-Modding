@@ -1,0 +1,31 @@
+name: gorilla-lobby-helper
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "gorilla-lobby-helper/**"
+      - ".github/workflows/gorilla-lobby-build.yml"
+  pull_request:
+    paths:
+      - "gorilla-lobby-helper/**"
+      - ".github/workflows/gorilla-lobby-build.yml"
+
+jobs:
+  bench-tests:
+    name: Core bench tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Test GorillaLobby.Core
+        run: dotnet test gorilla-lobby-helper/tests/GorillaLobby.Core.Tests -c Release
+
+  # The plugin DLL itself needs game/BepInEx/Utilla reference DLLs that are
+  # never committed (SPEC §5), so releases are built locally for now:
+  #   scripts/copy-refs.ps1  →  dotnet build src/GorillaLobby -c Release
+  # A stripped-assemblies CI build is the planned follow-up.

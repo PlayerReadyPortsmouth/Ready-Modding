@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>PlayerReady.GorillaLobby</AssemblyName>
+    <RootNamespace>PlayerReady.GorillaLobby</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>1.0.0</Version>
+    <DebugType>none</DebugType>
+    <LibDir>$(MSBuildThisFileDirectory)..\..\lib\</LibDir>
+  </PropertyGroup>
+
+  <!--
+    Core sources are compiled in directly (not project-referenced) so the
+    release artifact stays a single PlayerReady.GorillaLobby.dll (SPEC §5).
+  -->
+  <ItemGroup>
+    <Compile Include="..\GorillaLobby.Core\*.cs" LinkBase="Core" />
+  </ItemGroup>
+
+  <!--
+    Newtonsoft.Json is compile-only: Gorilla Tag ships its own copy in
+    Gorilla Tag_Data\Managed, which is what binds at runtime.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- Game/loader reference DLLs, populated by scripts/copy-refs.ps1 — never committed (SPEC §5). -->
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(LibDir)BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Utilla">
+      <HintPath>$(LibDir)Utilla.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(LibDir)Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PhotonUnityNetworking">
+      <HintPath>$(LibDir)PhotonUnityNetworking.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PhotonRealtime">
+      <HintPath>$(LibDir)PhotonRealtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(LibDir)Photon3Unity3D.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(LibDir)UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(LibDir)UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckReferenceDlls" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(LibDir)Utilla.dll')"
+           Text="Reference DLLs missing from lib/. Run scripts/copy-refs.ps1 against a local Gorilla Tag install first (SPEC §5)." />
+  </Target>
+
+</Project>

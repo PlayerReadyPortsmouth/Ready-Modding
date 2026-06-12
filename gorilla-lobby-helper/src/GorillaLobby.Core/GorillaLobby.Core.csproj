@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>PlayerReady.GorillaLobby.Core</AssemblyName>
+    <RootNamespace>PlayerReady.GorillaLobby.Core</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    This project exists so the bench tests (SPEC §6) build without any Unity or
+    game references. The plugin project compiles these same sources directly,
+    keeping the release a single PlayerReady.GorillaLobby.dll.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>

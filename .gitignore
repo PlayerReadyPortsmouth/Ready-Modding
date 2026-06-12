@@ -1,0 +1,13 @@
+# .NET build output
+bin/
+obj/
+*.user
+
+# Game/BepInEx/Utilla reference DLLs — populated locally by
+# gorilla-lobby-helper/scripts/copy-refs.ps1, never committed (SPEC §5).
+gorilla-lobby-helper/lib/*
+!gorilla-lobby-helper/lib/.gitkeep
+
+# IDE
+.vs/
+.idea/
